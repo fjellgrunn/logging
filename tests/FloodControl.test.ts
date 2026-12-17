@@ -18,6 +18,10 @@ describe('FloodControl', () => {
   };
 
   describe('hash function', () => {
+    it('does not conflate distinct message and argument boundaries', () => {
+      expect(hash('event1', [])).not.toBe(hash('event', [1]));
+      expect(hash('event', [1, 23])).not.toBe(hash('event', [12, 3]));
+    });
     it('should create consistent hashes for identical inputs', () => {
       const hash1 = hash('test message', ['data1', 'data2']);
       const hash2 = hash('test message', ['data1', 'data2']);

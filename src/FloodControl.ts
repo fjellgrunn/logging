@@ -8,8 +8,8 @@ export const hash = (message: string, data: any[]): string => {
       // Fallback to stringifyJSON for objects with circular references
       return stringifyJSON(item);
     }
-  }).join('');
-  return `${message}${dataString}`;
+  });
+  return JSON.stringify([message, dataString]);
 }
 
 export type FloodControlConfig = {
