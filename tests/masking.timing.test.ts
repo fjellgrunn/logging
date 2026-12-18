@@ -175,8 +175,9 @@ describe('Masking Timing', () => {
     const overheadPercentage = ((durationWithMasking - durationNoMasking) / durationNoMasking) * 100;
     console.log(`  Overhead percentage: ${overheadPercentage.toFixed(2)}%`);
 
-    // Allow for more CI variance while still guarding against major regressions
-    expect(overheadPercentage).toBeLessThan(3000); // Allow for realistic middleware overhead
+    // Comparing against a sub-millisecond baseline makes the percentage wildly
+    // dependent on runner noise. Guard the actual per-call cost instead.
+    expect((durationWithMasking / iterations) * 1000).toBeLessThan(100);
   });
 
   it('should measure the performance impact of disabled masking', () => {
