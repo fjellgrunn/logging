@@ -45,6 +45,8 @@ jobs:
         if: steps.channel.outputs.tag == 'rc'
         shell: bash
         run: |
+          # Match the reviewed build's generated-file modes in the tar header.
+          umask 077
           npm run clean
           npm run build
           npm test

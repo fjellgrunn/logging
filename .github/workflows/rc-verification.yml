@@ -34,6 +34,8 @@ jobs:
           [[ "$expected" =~ ^[a-f0-9]{128}$ ]]
           npm install --global npm@11.21.3 --ignore-scripts
           npm ci --ignore-scripts
+          # Match the reviewed build's generated-file modes in the tar header.
+          umask 077
           npm run clean
           npm run build
           npm test
@@ -41,4 +43,5 @@ jobs:
           npm pack --ignore-scripts --pack-destination "$destination"
           set -- "$destination"/*.tgz
           [[ $# == 1 && -f "$1" ]]
+          sha512sum "$1"
           printf '%s  %s\n' "$expected" "$1" | sha512sum --check --strict
