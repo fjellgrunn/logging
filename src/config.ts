@@ -1,7 +1,7 @@
-import * as LogFormat from "./LogFormat";
-import * as LogLevel from "./LogLevel";
-import { FloodControlConfig } from "./FloodControl";
-import { defaultMaskingConfig, MaskingConfig } from "./utils/maskSensitive";
+import * as LogFormat from "./LogFormat.js";
+import * as LogLevel from "./LogLevel.js";
+import { FloodControlConfig } from "./FloodControl.js";
+import { defaultMaskingConfig, MaskingConfig } from "./utils/maskSensitive.js";
 
 export type ComponentOverride = {
   logLevel: LogLevel.Config;

@@ -1,8 +1,8 @@
 // Cross-platform utility functions that work in both Node.js and browser environments
 
-import * as LogFormat from "./LogFormat";
-import * as LogLevel from "./LogLevel";
-import { safeFormat, safeInspect, safeJSONStringify } from "./utils";
+import * as LogFormat from "./LogFormat.js";
+import * as LogLevel from "./LogLevel.js";
+import { safeFormat, safeInspect, safeJSONStringify } from "./utils.js";
 
 export interface Formatter {
 

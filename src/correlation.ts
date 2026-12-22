@@ -3,7 +3,7 @@
  * Provides utilities for generating and propagating correlation IDs through log entries
  */
 
-import { Logger, TimeLogger } from './Logger';
+import { Logger, TimeLogger } from './Logger.js';
 
 /**
  * Generate a unique correlation ID

@@ -3,7 +3,7 @@
  * Applies sensitive data masking to log entries before they reach writers/transports
  */
 
-import { defaultMaskingConfig, MaskingConfig, maskWithConfig } from "../utils/maskSensitive";
+import { defaultMaskingConfig, MaskingConfig, maskWithConfig } from "../utils/maskSensitive.js";
 
 /**
  * Log entry structure that gets processed by the middleware
