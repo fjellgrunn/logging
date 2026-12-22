@@ -1,15 +1,14 @@
-# This workflow will run tests using node and then publish a package to npm when a release is created
+# Publish only after a GitHub release is published, including a published prerelease.
 # Uses npm Trusted Publishing (OIDC). Requires Node 24+ (npm >= 11.5.1).
 
 name: Node.js Package
 
 on:
   release:
-    types: [created]
+    types: [published]
 
 permissions:
-  contents: write
-  packages: write
+  contents: read
   id-token: write
 
 jobs:
@@ -18,8 +17,45 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
-      - run: npm ci
-      - run: npm publish --access public
+          node-version: 24.24.0
+      - name: Verify release tag and choose channel
+        id: channel
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        shell: bash
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          [[ "$RELEASE_TAG" == "v$version" && "$GITHUB_REF" == "refs/tags/$RELEASE_TAG" ]]
+          if [[ "$PRERELEASE" == true && "$version" =~ ^5\.0\.0-rc\.[0-9]+$ ]]; then
+            printf 'tag=rc\n' >> "$GITHUB_OUTPUT"
+          elif [[ "$PRERELEASE" == false && "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            printf 'tag=latest\n' >> "$GITHUB_OUTPUT"
+          else
+            printf '%s\n' 'Release metadata and package version do not agree' >&2
+            exit 1
+          fi
+      - run: npm install --global npm@11.21.3 --ignore-scripts
+      - run: npm ci --ignore-scripts
+      - name: Publish reviewed prerelease archive
+        if: steps.channel.outputs.tag == 'rc'
+        shell: bash
+        run: |
+          npm run clean
+          npm run build
+          npm test
+          destination=$(mktemp -d)
+          npm pack --ignore-scripts --pack-destination "$destination"
+          set -- "$destination"/*.tgz
+          [[ $# == 1 && -f "$1" ]]
+          expected=$(node -p 'require("./.github/rc-artifact.json")[require("./package.json").version] || ""')
+          [[ "$expected" =~ ^[a-f0-9]{128}$ ]]
+          printf '%s  %s\n' "$expected" "$1" | sha512sum --check --strict
+          npm publish "$1" --access public --tag rc
+      - name: Publish stable release
+        if: steps.channel.outputs.tag == 'latest'
+        run: npm publish --access public --tag latest
