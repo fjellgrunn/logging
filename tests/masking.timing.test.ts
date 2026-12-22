@@ -72,38 +72,33 @@ describe('Masking Timing', () => {
     }
   ];
 
-  it('should measure the performance overhead of string masking', () => {
-    const iterations = 16000;
+  it('keeps total string masking cost within a per-call budget', () => {
+    const cycles = 1600;
+    const iterations = cycles * sensitiveStrings.length;
+    const warmupCycles = 100;
 
-    // Test without masking
-    const startNoMasking = performance.now();
-    for (let i = 0; i < iterations; i++) {
-      const testString = sensitiveStrings[i % sensitiveStrings.length];
-      // Just access the string to simulate some work
-      testString.length;
+    function maskBatch(count: number): number {
+      let outputLength = 0;
+      for (let i = 0; i < count; i++) {
+        outputLength += maskString(sensitiveStrings[i % sensitiveStrings.length]).length;
+      }
+      return outputLength;
     }
-    const endNoMasking = performance.now();
-    const durationNoMasking = endNoMasking - startNoMasking;
 
-    // Test with masking enabled
-    const startWithMasking = performance.now();
-    for (let i = 0; i < iterations; i++) {
-      const testString = sensitiveStrings[i % sensitiveStrings.length];
-      maskString(testString);
-    }
-    const endWithMasking = performance.now();
-    const durationWithMasking = endWithMasking - startWithMasking;
+    const warmupLength = maskBatch(sensitiveStrings.length * warmupCycles);
+    expect(warmupLength).toBeGreaterThan(0);
+    const samples = Array.from({ length: 5 }, () => {
+      const start = performance.now();
+      const outputLength = maskBatch(iterations);
+      const microsecondsPerCall = (performance.now() - start) * 1000 / iterations;
+      expect(outputLength).toBe(warmupLength * cycles / warmupCycles);
+      return microsecondsPerCall;
+    }).sort((a, b) => a - b);
+    console.log(`String masking microseconds per call: ${samples.map(value => value.toFixed(2)).join(', ')}`);
 
-    console.log(`String masking performance test (${iterations} iterations):`);
-    console.log(`  Without masking: ${durationNoMasking.toFixed(2)}ms`);
-    console.log(`  With masking: ${durationWithMasking.toFixed(2)}ms`);
-    console.log(`  Overhead per call: ${((durationWithMasking - durationNoMasking) / iterations * 1000).toFixed(4)} microseconds`);
-
-    const overheadPercentage = ((durationWithMasking - durationNoMasking) / durationNoMasking) * 100;
-    console.log(`  Overhead percentage: ${overheadPercentage.toFixed(2)}%`);
-
-    // Allow for some variance but ensure reasonable performance
-    expect(overheadPercentage).toBeLessThan(10000); // Allow for realistic regex overhead
+    // The old ratio divided by a sub-millisecond no-op loop. Use a fixed
+    // per-call budget and the median to reject sustained slowdowns, not one noisy sample.
+    expect(samples[2]).toBeLessThan(25);
   });
 
   it('should measure the performance overhead of object masking', () => {
