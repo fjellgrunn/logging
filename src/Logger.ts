@@ -1,11 +1,11 @@
 // eslint-disable no-unused-expressions
-import * as LogLevel from "./LogLevel";
-import * as LogFormat from "./LogFormat";
-import { createWriter, WriterOptions } from "./Writer";
-import { createFormatter } from "./formatter";
-import { FloodControl, FloodControlConfig } from "./FloodControl";
-import { LoggingConfig, resolveLogLevel } from "./config";
-import { maskWithConfig } from "./utils/maskSensitive";
+import * as LogLevel from "./LogLevel.js";
+import * as LogFormat from "./LogFormat.js";
+import { createWriter, WriterOptions } from "./Writer.js";
+import { createFormatter } from "./formatter.js";
+import { FloodControl, FloodControlConfig } from "./FloodControl.js";
+import { LoggingConfig, resolveLogLevel } from "./config.js";
+import { maskWithConfig } from "./utils/maskSensitive.js";
 
 export interface TimeLogger {
   end: () => void;

@@ -1,5 +1,5 @@
-import { Formatter } from "./formatter";
-import * as LogLevel from "./LogLevel";
+import { Formatter } from "./formatter.js";
+import * as LogLevel from "./LogLevel.js";
 
 export interface Writer {
   write: (

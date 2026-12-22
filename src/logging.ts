@@ -1,5 +1,5 @@
-import { configureLogging, LoggingConfig, resolveLogLevel } from "./config";
-import { createLogger, Logger } from "./Logger";
+import { configureLogging, LoggingConfig, resolveLogLevel } from "./config.js";
+import { createLogger, Logger } from "./Logger.js";
 
 const isTestEnvironment = (): boolean => {
   if (typeof process === "undefined" || !process.env) {

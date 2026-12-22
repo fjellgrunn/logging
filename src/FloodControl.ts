@@ -1,4 +1,4 @@
-import { stringifyJSON } from './utils';
+import { stringifyJSON } from './utils.js';
 
 export const hash = (message: string, data: any[]): string => {
   const dataString = data.map(item => {
