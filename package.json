@@ -1,6 +1,6 @@
 {
   "name": "@fjell/logging",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Logging for Fjell",
   "type": "module",
   "main": "./dist/index.js",
