@@ -115,14 +115,25 @@ export const resolveLogLevel = (
   return logLevel;
 };
 
+// Keep the literal process.env.NAME expressions so Expo, Next.js and other
+// bundlers can inline individual public settings even without a process shim.
+function optionalEnvironmentValue(read: () => string | undefined): string | undefined {
+  try {
+    return read();
+  } catch (error) {
+    if (typeof process === 'undefined' || !process?.env) return;
+    throw error;
+  }
+}
+
 export const configureLogging = (): LoggingConfig => {
   let config: any = {};
 
-  const loggingConfigEnv = process.env.LOGGING_CONFIG;
-  const expoLoggingConfigEnv = process.env.EXPO_PUBLIC_LOGGING_CONFIG;
-  const nextLoggingConfigEnv = process.env.NEXT_PUBLIC_LOGGING_CONFIG;
-  let logLevelEnv = process.env.LOG_LEVEL;
-  let logFormatEnv = process.env.LOG_FORMAT;
+  const loggingConfigEnv = optionalEnvironmentValue(() => process.env.LOGGING_CONFIG);
+  const expoLoggingConfigEnv = optionalEnvironmentValue(() => process.env.EXPO_PUBLIC_LOGGING_CONFIG);
+  const nextLoggingConfigEnv = optionalEnvironmentValue(() => process.env.NEXT_PUBLIC_LOGGING_CONFIG);
+  let logLevelEnv = optionalEnvironmentValue(() => process.env.LOG_LEVEL);
+  let logFormatEnv = optionalEnvironmentValue(() => process.env.LOG_FORMAT);
 
   if (loggingConfigEnv) {
     try {

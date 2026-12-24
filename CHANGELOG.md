@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Allow browser bundles to start without a Node environment while preserving statically inlined public settings and Node overrides.
+
 ## [4.4.73] - 2026-07-10
 
 ### Added

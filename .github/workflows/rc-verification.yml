@@ -32,8 +32,8 @@ jobs:
             npm ci --ignore-scripts
             channel=rc
           fi
-          # Match the reviewed build's generated-file modes in the tar header.
-          umask 077
+          # Match the reviewed archive's generated-file modes per channel.
+          if [[ "$channel" == latest ]]; then umask 022; else umask 077; fi
           npm run clean
           npm run build
           npm test
