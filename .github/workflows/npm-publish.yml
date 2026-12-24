@@ -59,8 +59,8 @@ jobs:
           CHANNEL: ${{ steps.channel.outputs.tag }}
         shell: bash
         run: |
-          # Match the reviewed build's generated-file modes in the tar header.
-          umask 077
+          # Match the reviewed archive's generated-file modes per channel.
+          if [[ "$CHANNEL" == latest ]]; then umask 022; else umask 077; fi
           npm run clean
           npm run build
           npm test
