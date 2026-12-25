@@ -15,8 +15,9 @@
 <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="library.css?v=a85c5caa07929cf1">
 <link rel="stylesheet" href="diagrams.css?v=95707baedd74f41c">
-<script src="diagrams.js?v=4cfbca39f902c904" defer></script>
-<script src="editions.js?v=ff63c9750a55a56b" defer></script>
+<script src="links.js?v=347bfc152258bef3" defer></script>
+<script src="diagrams.js?v=73246821e0d92d3d" defer></script>
+<script src="editions.js?v=4dd3285d86f2de45" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -63,6 +64,25 @@
 <p><a href="https://github.com/fjellgrunn/python-logging">Python source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
 <path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/python-logging/blob/e883770bd29160a8bf5370c15a8b6988415ddb27/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
 <path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div></div></section>
+<section class="band spread" id="exercise">
+<div><div class="ey">Node.js Lab / @fjell/logging</div>
+<h2>Which fields should reach the log?</h2><p>The application selects the operation and status. It keeps the body out of the record and explicitly enables masking for an email address in the message.</p>
+<div class="links"><a href="https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/logging.mts">View the program <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a><a href="https://github.com/fjellgrunn/example-node/releases/tag/v0.1.0">Get the lab <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
+<div><div class="ey">Observed on Node 22 + 24</div><p><strong>Only the operation and result remain in the structured data.</strong></p>
+<p>Masking is opt-in. Filter fields before formatting and test each output sink. Pattern matching cannot classify every private value.</p></div></section>
+<section class="spread" id="decision">
+<div><div class="ey">Choosing a component</div><h2>When to use Logging</h2>
+<p>Record the operation and outcome at a shared boundary without spreading backend-specific logging code.</p>
+<p>Control redaction and retention at the sink. Do not log an Item body, physical address or error payload.</p>
+<div class="links"><a href="https://getfjell.com/navigator.html#choose">Compare options →</a><a href="https://getfjell.com/agents/logging.json">For agents (JSON)</a></div></div>
+<div><div class="ey">Field Library / Api</div>
+<h2>Which fields and identifiers should cross a public interface?</h2>
+<p>Exercise success and failure. Inspect the emitted fields for the operation and outcome alone.</p>
+<div class="links"><a href="https://getfjell.com/books.html#route-api">Read the chapters →</a><a href="https://github.com/fjellgrunn/logging/tree/97110ba327ed47ae19e32289ef3b6859bc80b359">TypeScript v5.0.1 source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
+</section>
 <section class="band"><div class="ey">Library map</div>
 <h2>What connects to Logging?</h2>
 <a href="https://getfjell.com/architecture.html#part-logging">See all the connections →</a>
