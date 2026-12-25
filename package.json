@@ -1,6 +1,6 @@
 {
   "name": "@fjell/logging",
-  "version": "5.0.1",
+  "version": "5.0.2",
   "description": "Logging for Fjell",
   "type": "module",
   "main": "./dist/index.js",
@@ -14,7 +14,10 @@
   },
   "files": [
     "dist",
-    "guide"
+    "guide",
+    "AGENTS.md",
+    "FJELL_AGENT.json",
+    "agent"
   ],
   "keywords": [
     "logging",
