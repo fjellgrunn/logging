@@ -1,4 +1,12 @@
-Fjell Logging is just another logging library and it's designed to as straightforward as possible.
+[![Fjell Logging · TypeScript. Trace application operations.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/logging.jpg)](https://getfjell.com/logging.html?language=typescript)
+
+[Field guide](https://getfjell.com/logging.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-logging) · [Connections](https://getfjell.com/architecture.html?language=typescript#part-logging) · [For agents](https://getfjell.com/agents.html)
+
+# Fjell Logging
+
+> Trace an operation using its name and outcome. Exercise failure with synthetic records and check that private fields stay out of the output.
+
+Fjell Logging lets you record messages from different parts of an application through a common interface.
 
 ## Why another logging library?
 
@@ -8,9 +16,9 @@ The original author was getting really tired of the existing logging libraries a
 
 ### 🛡️ Circular Reference Protection
 
-**Your application will NEVER crash from logging circular references!**
+**Log diagnostic events with circular references.**
 
-The library automatically handles circular references, BigInt values, Symbols, and other non-serializable objects. Log anything without fear:
+The library automatically handles circular references, BigInt values, Symbols, and other non-serializable objects. Choose fields deliberately and leave personal data and secrets out of your logs.
 
 ```typescript
 const circular: any = { name: 'user' };
