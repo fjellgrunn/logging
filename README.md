@@ -6,6 +6,18 @@
 
 > Trace an operation using its name and outcome. Exercise failure with synthetic records and check that private fields stay out of the output.
 
+## Which fields should reach the log?
+
+**[@fjell/logging@5.0.1](https://github.com/fjellgrunn/logging/tree/97110ba327ed47ae19e32289ef3b6859bc80b359) · Node.js 22 + 24**
+
+Only the operation and result remain in the structured data.
+
+[Run the example](guide/usage.md) · [View source](https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/logging.mts) · [Agent playbook](guide/playbooks.md) · [When to use it](guide/index.md)
+
+Masking is opt-in. Filter fields before formatting and test each output sink. Pattern matching cannot classify every private value.
+
+> The project notes below span earlier releases. Use the pinned example for a clean install.
+
 Fjell Logging lets you record messages from different parts of an application through a common interface.
 
 ## Why another logging library?

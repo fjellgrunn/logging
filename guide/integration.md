@@ -1,32 +1,26 @@
-# Integration Guide
+# Connecting @fjell/logging
 
-Guide for integrating `@fjell/logging` into larger Fjell-based systems.
+Use the verified tag for reproduction. Recheck the version in `package.json` before applying this to a newer checkout.
 
-## Where It Fits
+## Where it fits
 
-Structured logging, format control, and middleware utilities for Fjell applications.
+Record the operation and outcome at a shared boundary without spreading backend-specific logging code. Control redaction and retention at the sink. Do not log an Item body, physical address or error payload.
 
-## Recommended Integration Pattern
+The [example](usage.md) makes one point observable. The application selects the operation and status. It keeps the body out of the record and explicitly enables masking for an email address in the message. Masking is opt-in. Filter fields before formatting and test each output sink. Pattern matching cannot classify every private value.
 
-- Instantiate shared loggers in app bootstrap and inject through registry/providers
-- Apply masking middleware before shipping logs to external sinks
-- Keep component names stable so model-generated diagnostics remain searchable
+## Two connections to consider
 
-## System Composition Checklist
+| Neighbor | How the application uses it |
+| --- | --- |
+| [@fjell/http-api](https://getfjell.com/http-api.html?language=typescript) | Keep the method, duration and outcome when a roster request fails. Inspect each sink for header and body leakage. |
+| [@fjell/lib](https://getfjell.com/lib.html?language=typescript) | Keep an operation ID across hooks and retries. Log a final failure once without serializing the failed Item. |
 
-- Define package boundaries: schema/types, transport, operations, adapters, and UI.
-- Keep contracts stable by sharing @fjell/types interfaces where applicable.
-- Centralize retries/timeouts/logging around infrastructure-facing operations.
-- Validate inputs at API boundaries before invoking persistence or provider layers.
-- Add contract and integration tests for every generated workflow.
+These are design choices. The actual direct Fjell relationships in the [release manifest](https://github.com/fjellgrunn/logging/blob/97110ba327ed47ae19e32289ef3b6859bc80b359/package.json) are listed below.
 
-## Cross-Library Pairings
+None.
 
-- Pair with @fjell/types for shared contracts.
-- Pair with @fjell/validation for input and schema checks.
-- Pair with @fjell/logging for observability in integration flows.
-- Pair with storage/router/provider packages based on your runtime architecture.
+## Try the boundary in your application
 
-## Integration Example Shape
+Exercise success and failure. Inspect the emitted fields for the operation and outcome alone.
 
-Use this package behind an application service layer that exposes stable domain methods. Generated code should call those service methods, not raw infrastructure primitives, unless your architecture intentionally keeps infrastructure at the edge.
+Check an outcome and its side effects separately. Keep the authorization decision with the application. [Read the related chapters](https://getfjell.com/books.html#route-api) or [run the focused checks](playbooks.md).
