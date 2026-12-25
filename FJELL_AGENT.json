@@ -1,0 +1,61 @@
+{
+  "format": "fjell.agent/1",
+  "id": "logging",
+  "title": "Operation logging",
+  "role": "logging",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/logging",
+    "channel": "npm",
+    "version": "5.0.2",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A useful operational record describes what happened at a boundary without carrying the Item itself.",
+    "skip": "An existing application logger with an enforced field allowlist and adequate tests may already satisfy the requirement.",
+    "boundary": "Treat logging transport, sampling, retention and access policy as host decisions. Scrubbing only the happy path is insufficient."
+  },
+  "integration": {
+    "surface": [
+      "maskLogEntry",
+      "defaultMaskingConfig"
+    ],
+    "approach": "Start with an allowlist of operation fields. Apply masking to the structured entry before dispatch. Inspect the serialized sink too, since free text may contain data the field rules cannot identify.",
+    "discovery": "Look in the exact installed package directory selected by the consumer's lockfile. Multiple copies can coexist."
+  },
+  "exercise": {
+    "task": "Capture the final sink in a test. Emit one successful lookup and one rejected write. Use a conspicuous synthetic value in the request body.",
+    "accept": "The sink distinguishes the two operations and their results using a small, stable vocabulary.",
+    "reject": "Search the serialized events for the synthetic value, nested exception text and a raw key. All three must be absent, including on the failure path.",
+    "report": "Return the permitted field names and the assertions over captured bytes, with no production logs."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/logging",
+    "revision": "97110ba327ed47ae19e32289ef3b6859bc80b359",
+    "referenceVersion": "5.0.1",
+    "path": "tests/masking.test.ts",
+    "sha256": "637812487521d92fd6f49174a7b90140ce525a71067dfcc599603466df5efec1",
+    "url": "https://github.com/fjellgrunn/logging/blob/97110ba327ed47ae19e32289ef3b6859bc80b359/tests/masking.test.ts",
+    "requirements": "Use Node.js 24 and the source lockfile. Run npm test separately for broader coverage. Some full test scripts also run formatting or generate output.",
+    "sourceCommands": [
+      "npm ci",
+      "npx --no-install vitest run tests/masking.test.ts"
+    ]
+  },
+  "related": [
+    "http-api",
+    "lib"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
