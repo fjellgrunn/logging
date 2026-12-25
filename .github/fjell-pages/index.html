@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3636">
+<meta name="description" content="Supplies logging facilities across the TypeScript libraries.">
+<meta property="og:title" content="Fjell Logging">
+<meta property="og:image" content="https://fjellgrunn.github.io/logging/logging.webp">
+<meta property="og:image:alt" content="An open field journal and a brass compass">
+<title>Logging · Fjell</title>
+<link rel="canonical" href="https://getfjell.com/logging.html">
+<link rel="icon" href="fjell.svg">
+<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="library.css?v=a85c5caa07929cf1">
+<link rel="stylesheet" href="diagrams.css?v=95707baedd74f41c">
+<script src="diagrams.js?v=4cfbca39f902c904" defer></script>
+<script src="editions.js?v=ff63c9750a55a56b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Guide"><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/logging.html">Full guide</a><a class="mid" href="https://getfjell.com/components.html">Libraries</a><a href="https://github.com/fjellgrunn/logging">GitHub <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></nav>
+<main id="main">
+<header><div><div class="ey">Supporting / @fjell/logging · 5.0.1</div>
+<h1>Logging</h1><p>Supplies logging facilities across the TypeScript libraries.</p>
+<div class="links"><a class="primary" href="#setup">Get started ↓</a><a href="#diagram">How it works ↓</a></div>
+</div>
+<figure class="cover"><img class="print" src="logging.webp" width="758" height="502" alt="An open field journal and a brass compass" fetchpriority="high"><figcaption><b>FIG. 04</b> Operation logs</figcaption></figure>
+</header>
+<section class="operation-chart" id="diagram" data-flow="logging" aria-labelledby="flow-title-logging">
+<div class="flow-head"><span>Compare outcomes</span><a href="https://getfjell.com/diagrams.html#flow-logging">All diagrams →</a></div>
+<h2 id="flow-title-logging">What belongs in an operation log?</h2>
+<div class="case-switch" role="group" aria-label="Compare outcomes for operation logs" hidden><button type="button" data-show="successful-read" aria-controls="logging-successful-read">Successful read</button><button type="button" data-show="failed-read" aria-controls="logging-failed-read">Failed read</button></div>
+<div class="scenes" aria-live="polite" aria-atomic="true"><figure class="case" data-scenario="successful-read" id="logging-successful-read">
+
+<div class="drawing fork"><div class="station pos-1 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a9 4 0 1 0 18 0A9 4 0 0 0 3 6ZM3 6v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0"/></svg><span><strong>Read</strong><small>entry 0</small></span></div><div class="station pos-2 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 5v5c0 6 5 10 9 12 4-2 9-6 9-12V5zM8 12l3 3 5-6"/></svg><span><strong>Separate</strong><small>by audience</small></span></div><div class="station pos-3 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5M9 12h6M9 16h5"/></svg><span><strong>Response</strong><small>allowed fields</small></span></div><div class="station pos-4 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h15v20H5zM3 7h4M3 12h4M3 17h4M11 7h5m-5 5h5m-5 5h3"/></svg><span><strong>Log</strong><small>GET · ok · r7</small></span></div><div aria-hidden="true" class="wire wire-1"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 50H100"/></svg><i class="tip mid"></i></div><div aria-hidden="true" class="wire wire-2"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 50C55 50 45 24 100 24M0 50C55 50 45 76 100 76"/></svg><i class="tip high"></i><i class="tip low"></i></div></div>
+<figcaption><b>Successful read</b> The client can receive authorized fields. The log needs only the operation, the outcome and an opaque correlation ID such as r7.</figcaption>
+</figure><figure class="case" data-scenario="failed-read" id="logging-failed-read">
+
+<div class="drawing fork"><div class="station pos-1 warn"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 1.5 21h21zM12 9v5m0 3v.2"/></svg><span><strong>Failure</strong><small>storage error</small></span></div><div class="station pos-2 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 5v5c0 6 5 10 9 12 4-2 9-6 9-12V5zM8 12l3 3 5-6"/></svg><span><strong>Redact</strong><small>before logging</small></span></div><div class="station pos-3 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5M9 12h6M9 16h5"/></svg><span><strong>Response</strong><small>safe message</small></span></div><div class="station pos-4 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h15v20H5zM3 7h4M3 12h4M3 17h4M11 7h5m-5 5h5m-5 5h3"/></svg><span><strong>Log</strong><small>GET · failed · r7</small></span></div><div aria-hidden="true" class="wire wire-1"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 50H100"/></svg><i class="tip mid"></i></div><div aria-hidden="true" class="wire wire-2"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 50C55 50 45 24 100 24M0 50C55 50 45 76 100 76"/></svg><i class="tip high"></i><i class="tip low"></i></div></div>
+<figcaption><b>Failed read</b> Connect the failure to the request with its correlation ID. Keep the raw exception, account key, credentials and record outside the log.</figcaption>
+</figure></div>
+</section>
+<section class="spread">
+<div><div class="ey">In an application</div><h2>Observe operations safely</h2><p>For a failed transfer, record the operation, adapter, outcome and an opaque correlation ID. Omit financial amounts, full keys, bearer tokens and serialized records. Keep redaction consistent across the client and server.</p></div>
+<div><div class="ey">For people and agents</div><h2>Test the result</h2><p>Inject an error containing a synthetic secret. Check application logs, SDK output and exception reporting. Confirm the outcome can still be traced without exposing the secret.</p>
+<div class="links"><a href="https://getfjell.com/agents.html">Playbooks →</a><a href="https://getfjell.com/studio/index.html">Open Studio →</a></div></div>
+</section>
+<section id="setup" class="setup band">
+<div class="ey">Set up a project</div><h2>Choose your language</h2>
+<p>The Node.js command pins a published release. The Python and Rust links point to specific source revisions. Review the <a href="https://getfjell.com/languages.html#row-logging">differences between editions</a>.</p>
+<div class="case-switch" role="group" aria-label="Choose an edition" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button><button type="button" value="python" aria-controls="edition-python">Python</button></div>
+<div aria-live="polite"><div class="code-panel" data-variant="typescript" id="edition-typescript"><strong class="static-label">TypeScript</strong><pre><code data-npm="logging"><!--email_off-->npm install --save-exact @fjell/logging@5.0.1<!--/email_off--></code></pre>
+<p>Check your runtime and peer requirements in the <a href="https://github.com/fjellgrunn/logging#readme">TypeScript package guide <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a> and <a href="https://getfjell.com/v5-preview.html">Fjell 5 migration guide</a>.</p></div><div class="code-panel" data-variant="rust" id="edition-rust"><strong class="static-label">Rust</strong><pre><code data-cargo="logging">fjell-logging = { git = "https://github.com/fjellgrunn/rust-logging", rev = "d1687c7cae0b01e9143d5eb0c73eff31b743f9d8" }</code></pre>
+<p>Typed operation outcomes. Add the dependency under <code>[dependencies]</code> in <code>Cargo.toml</code> with Rust 1.89+. Use <code>fjell_logging</code>.</p>
+<p><a href="https://github.com/fjellgrunn/rust-logging">Rust source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/rust-logging/blob/d1687c7cae0b01e9143d5eb0c73eff31b743f9d8/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div><div class="code-panel" data-variant="python" id="edition-python"><strong class="static-label">Python</strong><pre><code data-pip="logging"><!--email_off-->python -m pip install 'fjell-logging @ git+https://github.com/fjellgrunn/python-logging@e883770bd29160a8bf5370c15a8b6988415ddb27'<!--/email_off--></code></pre>
+<p>Typed operation outcomes. Install in an active Python 3.11+ virtual environment with Git. Import <code>fjell_logging</code>.</p>
+<p><a href="https://github.com/fjellgrunn/python-logging">Python source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/python-logging/blob/e883770bd29160a8bf5370c15a8b6988415ddb27/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div></div></section>
+<section class="band"><div class="ey">Library map</div>
+<h2>What connects to Logging?</h2>
+<a href="https://getfjell.com/architecture.html#part-logging">See all the connections →</a>
+<div class="near"><a href="https://getfjell.com/core.html"><img class="print" src="core.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Core →</strong><span>Provides shared operation utilities, key handling and errors used by server and client libraries.</span></a><a href="https://getfjell.com/lib.html"><img class="print" src="lib.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Lib →</strong><span>Composes server-side operations with validators, lifecycle hooks, finders, actions and facets.</span></a><a href="https://getfjell.com/http-api.html"><img class="print" src="http-api.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>HTTP API →</strong><span>Handles the HTTP transport used by the TypeScript client layer.</span></a></div>
+</section>
+</main>
+<footer><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/diagrams.html">All diagrams</a><a href="https://getfjell.com/verification.html">Tested revisions</a></footer>
+</body></html>
