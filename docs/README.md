@@ -1,4 +1,73 @@
-Fjell Logging is just another logging library and it's designed to as straightforward as possible.
+# @fjell/logging · Integration
+
+Provides structured loggers, shared context and masking for TypeScript services. Choose the fields needed for diagnosis before sending an event to the configured output.
+
+[npm 5.0.2](https://www.npmjs.com/package/@fjell/logging/v/5.0.2) · [Release source](https://github.com/fjellgrunn/logging/tree/cd16a3a715e77ad4a09362e5986ad17904e88079) · [Manifest](https://github.com/fjellgrunn/logging/blob/cd16a3a715e77ad4a09362e5986ad17904e88079/package.json)
+
+[Run the example](https://github.com/fjellgrunn/logging/blob/working/.github/README.md) · [Source](logging.mjs)
+
+## Log operations and mask fields
+
+Record the operation and outcome. In TypeScript a correlation ID can link related events. Limit the fields sent to each sink and apply masking before serialization. The native event types use a smaller vocabulary.
+
+| API | Use |
+| --- | --- |
+| `getLogger` | Create a logger for the named component. |
+| `createCorrelatedLogger` | Associate entries from one request using a correlation identifier. |
+| `maskLogEntry` | Mask sensitive fields in a structured entry before sending it to a sink. |
+
+Masking complements an allowlist. Do not send access tokens, complete request bodies or database records to a log sink.
+
+## Direct dependencies
+
+The [release manifest](https://github.com/fjellgrunn/logging/blob/cd16a3a715e77ad4a09362e5986ad17904e88079/package.json) has no direct Fjell runtime dependencies.
+
+## Verify the release
+
+1. Use an empty directory and the [example program](https://github.com/fjellgrunn/logging/blob/working/docs/logging.mjs). Check the output against the expected output.
+2. Inspect the dependency tree with `npm ls @fjell/logging` and confirm `5.0.2`. Match the installed version to the [release source](https://github.com/fjellgrunn/logging/tree/cd16a3a715e77ad4a09362e5986ad17904e88079) before comparing behavior.
+3. Log a successful read and a failed read with synthetic input. Inspect the serialized results. Check that record bodies, identifiers and nested error details stay out of the emitted fields.
+
+## Record the operation without storing its payload
+
+Select the safe fields before logging. The masker removes the sample address from the message. Apply your own policy to nested objects, identifiers and error text.
+
+Save [logging.mjs](https://github.com/fjellgrunn/logging/blob/working/docs/logging.mjs) in an empty directory. Run the following with Node.js 22.14+ or 24 and npm.
+
+```sh
+npm install --save-exact @fjell/logging@5.0.2
+node logging.mjs
+```
+
+```js
+import { maskLogEntry, defaultMaskingConfig } from "@fjell/logging";
+
+const entry = {
+  level: "info",
+  timestamp: "2026-01-01T00:00:00Z",
+  message: "Lookup for user@example.org",
+  data: { operation: "read", status: 404 }
+};
+const result = maskLogEntry(entry, { ...defaultMaskingConfig, enabled: true });
+console.log(result.message, result.data.status);
+```
+
+Expected output
+
+```text
+Lookup for **** 404
+```
+
+## Related APIs
+
+- [Key equality and store behavior](https://getfjell.com/core.html?language=typescript)
+- [Validate a change before writing](https://getfjell.com/lib.html?language=typescript)
+- [Request and response handling](https://getfjell.com/http-api.html?language=typescript)
+
+[API reference](https://getfjell.com/logging.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-logging) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-logging) · [Tests](https://getfjell.com/logging.html?language=typescript#reference-check)
+
+<details>
+<summary>Earlier API examples and project notes</summary>
 
 ## Additional Documentation
 
@@ -7,10 +76,6 @@ Fjell Logging is just another logging library and it's designed to as straightfo
 - [Circular Reference Protection](./CIRCULAR_REFERENCE_PROTECTION.md)
 - [Sensitive Data Masking](./MASKING.md)
 - [Error Handling and Resilience](./ERROR_HANDLING.md)
-
-## Why another logging library?
-
-The original author was getting really tired of the existing logging libraries and the level of complexity they added to the codebase.
 
 ## How do I install it?
 
@@ -156,3 +221,5 @@ This answer isn't trying to be 'flippant' or 'sarcastic'. It's just that the pro
 ## How do I participate in this project?
 
 You can participate in this project by forking the repository and making a pull request.  You can also participate by reporting issues or suggesting features.  If you have a question, go ahead and ask it on the issue tracker.  The project that published this isn't particularly active, but we'll try to respond to issues and pull requests.
+
+</details>
